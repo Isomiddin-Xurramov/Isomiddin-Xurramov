@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isomiddin Xurramov | IXM Blog.uz Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(99, 102, 241, 0.3), 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+        .neon-box {
+            box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.3);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased relative overflow-x-hidden">
+
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 opacity-5 select-none overflow-hidden">
+        <h1 class="text-[8vw] font-black uppercase tracking-widest text-indigo-500 neon-glow whitespace-nowrap">
+            Isomiddin Xurramov
+        </h1>
+    </div>
+
+    <nav class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 fixed w-full z-40 top-0 left-0">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl md:text-2xl font-extrabold text-indigo-400 tracking-wider neon-glow">IXM Blog.uz</a>
+            <div id="navAdminButtons" class="space-x-3 flex font-medium text-slate-300">
+                </div>
+        </div>
+    </nav>
+
+    <div class="pt-28 max-w-6xl mx-auto px-4 pb-12 relative z-10">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <div class="bg-gradient-to-br from-slate-900 to-indigo-950/40 p-6 rounded-2xl border border-indigo-500/20 shadow-lg">
+                <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-quote-left text-lg"></i> Kun iqtibosi (AI & Dev)
+                </div>
+                <p id="aiQuote" class="text-slate-300 italic text-sm md:text-base">"Yuklanmoqda..."</p>
+                <span id="aiAuthor" class="text-xs text-indigo-400 block mt-2 font-medium"></span>
+            </div>
+            
+            <div class="bg-gradient-to-br from-slate-900 to-emerald-950/40 p-6 rounded-2xl border border-emerald-500/20 shadow-lg">
+                <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-microchip text-lg"></i> Bugungi Texno Yangilik
+                </div>
+                <h4 id="aiNewsTitle" class="font-bold text-white text-sm md:text-base mb-1">Yuklanmoqda...</h4>
+                <p id="aiNewsDesc" class="text-slate-400 text-xs md:text-sm">Yuklanmoqda...</p>
+            </div>
+        </div>
+
+        <div id="adminPanel" class="hidden bg-slate-900 border border-indigo-500/40 p-6 rounded-2xl mb-12 neon-box">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-6">
+                <h3 class="text-xl font-bold text-indigo-400"><i class="fa-solid fa-sliders mr-2"></i>IXM Boshqaruv Paneli (Maxfiy Rejim)</h3>
+                <button onclick="closeAdminPanelOnly()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                    <h4 class="font-bold text-xs text-indigo-300 uppercase border-b border-slate-800 pb-2">Profil va Wiki</h4>
+                    <input type="file" id="adminImageInput" accept="image/*" class="w-full bg-slate-900 text-xs border border-slate-700 rounded p-1">
+                    <input type="text" id="adminName" placeholder="Ism Familiyangiz" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                    <input type="text" id="adminStatus" placeholder="Kichik sarlavha" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                    <textarea id="adminBio" placeholder="Xush kelibsiz matni..." rows="2" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white"></textarea>
+                    <input type="text" id="wikiDirection" placeholder="Yo'nalish" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                    <input type="text" id="wikiPosition" placeholder="Hozirgi lavozim" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                    <textarea id="wikiFull" placeholder="To'liq biografiya..." rows="2" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white"></textarea>
+                    <button onclick="saveProfileData()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-1.5 rounded text-xs transition">Profilni Saqlash</button>
+                </div>
+
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-xs text-amber-400 uppercase border-b border-slate-800 pb-2 mb-3">Yangi O'yin Qo'shish</h4>
+                        <input type="text" id="projTitle" placeholder="O'yin nomi" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                        <textarea id="projDesc" placeholder="O'yin haqida..." rows="4" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white"></textarea>
+                        <input type="text" id="projLink" placeholder="Fayl nomi (shashka.apk)" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                    </div>
+                    <button onclick="addProject()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-1.5 rounded text-xs transition mt-3">O'yinni Qo'shish</button>
+                </div>
+
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-xs text-purple-400 uppercase border-b border-slate-800 pb-2 mb-3">Yangi Ilmiy Maqola</h4>
+                        <input type="text" id="articleTitle" placeholder="Maqola sarlavhasi" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                        <input type="text" id="articleSubject" placeholder="Yo'nalishi (Masalan: Tarix)" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                        <textarea id="articleDesc" placeholder="Annotatsiya..." rows="3" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white"></textarea>
+                        <input type="text" id="articleLink" placeholder="Fayl nomi (maqola.pdf)" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                    </div>
+                    <button onclick="addArticle()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-1.5 rounded text-xs transition mt-3">Maqolani Qo'shish</button>
+                </div>
+
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-xs text-emerald-400 uppercase border-b border-slate-800 pb-2 mb-3">Aloqa Sozlamalari</h4>
+                        <div>
+                            <label class="text-[10px] text-slate-400">Telegram Nik:</label>
+                            <input type="text" id="contactTg" placeholder="Masalan: ixm_dev" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400">Instagram Nik:</label>
+                            <input type="text" id="contactInsta" placeholder="Masalan: xurramov_1" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400">Telefon Raqam:</label>
+                            <input type="text" id="contactPhone" placeholder="Masalan: +998901234567" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-white">
+                        </div>
+                    </div>
+                    <button onclick="saveContacts()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1.5 rounded text-xs transition mt-3">Aloqani Saqlash</button>
+                </div>
+            </div>
+        </div>
+
+        <header class="flex flex-col md:flex-row items-center bg-slate-900/60 backdrop-blur-sm p-8 rounded-2xl border border-slate-800/80 mb-12 gap-8 shadow-xl">
+            <div class="w-40 h-40 md:w-44 md:h-44 rounded-full overflow-hidden bg-gradient-to-tr from-indigo-600 to-purple-600 p-1 shadow-lg flex-shrink-0">
+                <div class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center overflow-hidden">
+                    <img id="userRenderImage" src="" alt="Profil" class="w-full h-full object-cover hidden">
+                    <i id="userDefaultIcon" class="fa-solid fa-user-tie text-5xl text-indigo-400"></i>
+                </div>
+            </div>
+            <div class="text-center md:text-left flex-1">
+                <div class="flex flex-wrap justify-center md:justify-start gap-2">
+                    <span class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">Asoschi</span>
+                    <span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">Tadqiqotchi</span>
+                </div>
+                <h2 id="viewName" class="text-3xl md:text-4xl font-extrabold text-white mt-2 mb-1">Isomiddin Xurramov</h2>
+                <p id="viewStatus" class="text-indigo-400 font-semibold mb-3 text-sm">IXM Blog.uz Dasturchisi & Muallif</p>
+                <p id="viewBio" class="text-slate-400 leading-relaxed max-w-2xl text-sm">
+                    Platformaga xush kelibsiz! Bu yerda mening mualliflik mobil o'yinlarimni hamda olib borayotgan ilmiy maqolalarimni yuklab olishingiz mumkin.
+                </p>
+            </div>
+        </header>
+
+        <section id="biografiya" class="bg-slate-900/60 backdrop-blur-sm p-8 rounded-2xl border border-slate-800 mb-12">
+            <div class="border-b border-slate-800 pb-4 mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-graduation-cap text-2xl text-indigo-400"></i>
+                <h3 class="text-xl font-bold text-white">O'zim haqimda (Wikipedia)</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 h-fit text-sm">
+                    <h4 class="font-bold text-center border-b border-slate-800 pb-2 mb-3 text-indigo-400">Ma'lumotlar</h4>
+                    <div class="space-y-3">
+                        <p><span class="text-slate-500 block">Muallif:</span> <strong class="text-slate-200">Isomiddin Xurramov</strong></p>
+                        <p><span class="text-slate-500 block">Yo'nalishi:</span> <strong id="viewWikiDirection" class="text-slate-200">Gamedev / Ilmiy Tadqiqot</strong></p>
+                        <p><span class="text-slate-500 block">Lavozimi:</span> <strong id="viewWikiPosition" class="text-slate-200">Izlanuvchi</strong></p>
+                    </div>
+                </div>
+                <div id="viewWikiFull" class="md:col-span-2 text-slate-400 text-sm leading-relaxed whitespace-pre-line">
+                    Biografiya matni.
+                </div>
+            </div>
+        </section>
+
+        <section id="loyihalar" class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <i class="fa-solid fa-gamepad text-2xl text-amber-400"></i>
+                <h3 class="text-xl font-bold text-white">Mualliflik Mobil O'yinlari (.APK)</h3>
+            </div>
+            <div id="projectsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <section id="maqolalar" class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <i class="fa-solid fa-book-open text-2xl text-purple-400"></i>
+                <h3 class="text-xl font-bold text-white">Ilmiy Ishlar va Maqolalar Arxivi</h3>
+            </div>
+            <div id="articlesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <section id="aiArxiv" class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 mb-12">
+            <div class="border-b border-slate-800 pb-3 mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-history text-xl text-indigo-400"></i>
+                <h3 class="text-lg font-bold text-white">Kunlik Iqtibos va Yangiliklar Tarixi</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-3">📜 O'tgan kunlardagi iqtiboslar</h4>
+                    <div id="quoteArchiveList" class="space-y-3 max-h-60 overflow-y-auto pr-2 text-xs text-slate-400"></div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3">📰 Eski Texno-Yangiliklar</h4>
+                    <div id="newsArchiveList" class="space-y-3 max-h-60 overflow-y-auto pr-2 text-xs text-slate-400"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="aloqa" class="bg-gradient-to-t from-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-8 text-center max-w-2xl mx-auto shadow-2xl">
+            <h3 class="text-xl font-bold text-white mb-2">Isomiddin Xurramov bilan bog'lanish</h3>
+            <p class="text-slate-400 text-xs mb-6">Savollar va takliflar yuzasidan to'g'rudan-to'g'ri bog'lanishingiz mumkin.</p>
+            
+            <div class="flex flex-wrap justify-center gap-4 text-xs font-medium">
+                <a id="viewTg" href="#" target="_blank" class="flex items-center gap-2 bg-sky-500/10 text-sky-400 border border-sky-500/20 px-4 py-2.5 rounded-xl hover:bg-sky-500 hover:text-white transition">
+                    <i class="fa-brands fa-telegram text-lg"></i> <span id="textTg">@kiritilmagan</span>
+                </a>
+                <a id="viewInsta" href="#" target="_blank" class="flex items-center gap-2 bg-pink-500/10 text-pink-400 border border-pink-500/20 px-4 py-2.5 rounded-xl hover:bg-pink-500 hover:text-white transition">
+                    <i class="fa-brands fa-instagram text-lg"></i> <span id="textInsta">Instagram</span>
+                </a>
+                <a id="viewPhone" href="#" class="flex items-center gap-2 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-4 py-2.5 rounded-xl hover:bg-emerald-500 hover:text-white transition">
+                    <i class="fa-solid fa-phone text-lg"></i> <span id="textPhone">Telefon Yo'q</span>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-500 relative z-10">
+        <p>&copy; 2026 IXM Blog.uz | Muallif: Isomiddin Xurramov.</p>
+    </footer>
+
+    <script>
+        let isAdminMode = false;
+        let base64Image = "";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadProfileData();
+            loadContactData();
+            checkAdminAccess(); // Maxfiy kalitni tekshirish
+            renderProjects();
+            renderArticles();
+            handleOzbAI(); 
+        });
+
+        // ================= MAXFIY KALIT VA HUQUQNI TEKSHIRISH =================
+        function checkAdminAccess() {
+            // Agar linkda #ixm_admin bo'lsa yoki kompyuter oldin tasdiqlangan bo'lsa
+            if (window.location.hash === "#ixm_admin" || localStorage.getItem('ixm_is_authenticated') === 'true') {
+                localStorage.setItem('ixm_is_authenticated', 'true'); // Kompyuterni eslab qolish
+                isAdminMode = true;
+                updateNavButtons();
+                document.getElementById('adminPanel').classList.remove('hidden');
+            } else {
+                isAdminMode = false;
+                document.getElementById('navAdminButtons').innerHTML = '';
+                document.getElementById('adminPanel').classList.add('hidden');
+            }
+            renderProjects();
+            renderArticles();
+        }
+
+        // Har safar linkdagi hash o'zgarganda tekshirish (Sahifani yangilamasdan hash yozilsa ham ishlaydi)
+        window.addEventListener("hashchange", checkAdminAccess);
+
+        function updateNavButtons() {
+            const container = document.getElementById('navAdminButtons');
+            if (isAdminMode) {
+                container.innerHTML = `
+                    <button onclick="document.getElementById('adminPanel').classList.toggle('hidden')" class="bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 px-3 py-1 rounded-sm text-xs hover:bg-indigo-600 hover:text-white transition">Panelni ochish/yopish</button>
+                    <button onclick="logoutAdmin()" class="bg-red-600 text-white px-3 py-1 rounded-sm text-xs hover:bg-red-700 transition">Chiqish (Berkitish)</button>
+                `;
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('ixm_is_authenticated');
+            window.location.hash = ""; // Hashni tozalash
+            location.reload(); // Sahifani qayta yangilash
+        }
+
+        function closeAdminPanelOnly() {
+            document.getElementById('adminPanel').classList.add('hidden');
+        }
+
+        // ================= O'ZBEKCHA KUNLIK AI VA TARIX TIZIMI =================
+        function handleOzbAI() {
+            const iqtiboslar = [
+                {q: "Muvaffaqiyat — bu harakat qilishdan to'xtamaslikdir. Har bir mag'lubiyat tajribadir.", a: "Isomiddin Xurramov"},
+                {q: "Eng yaxshi dastur - bu oflayn rejimda ham xatosiz ishlaydigan va foydalanuvchiga yordam beradigan dasturdir.", a: "Dasturlash Falsafasi"},
+                {q: "Murakkab tizimlarni oddiy qismlarga bo'lish orqali ularni osonlikcha boshqarish mumkin.", a: "Kiber-olam"},
+                {q: "Ilm va texnologiya uyg'unligi kelajakning eng buyuk kashfiyotlariga poydevor bo'ladi.", a: "Tadqiqotchilar Kundaligidan"}
+            ];
+
+            const yangiliklar = [
+                {t: "Mobil o'yinlar industriyasida yangi davr", d: "Bugungi kunda dunyo bozorida oflayn intellektual o'yinlarga (shashka, shaxmat) bo'lgan talab 25% ga oshdi."},
+                {t: "Sun'iy intellekt va ilmiy maqolalar integratsiyasi", d: "Olimlar tadqiqot ishlarini optimallashtirish va manbalarni tahlil qilishda shaxsiy lokal AI yordamchilaridan foydalanishni boshlashdi."},
+                {t: "Google Play yangi xavfsizlik qoidalarini e'lon qildi", d: "Ilovalarni Play Market platformasiga yuklashda ichki test bosqichlari va foydalanuvchi ma'lumotlari xavfsizligi yanada kuchaytirildi."}
+            ];
+
+            const qIndex = new Date().getDate() % iqtiboslar.length;
+            const nIndex = new Date().getDate() % yangiliklar.length;
+
+            const joriyIqtibos = iqtiboslar[qIndex];
+            const joriyYangilik = yangiliklar[nIndex];
+
+            document.getElementById('aiQuote').innerText = `"${joriyIqtibos.q}"`;
+            document.getElementById('aiAuthor').innerText = `— ${joriyIqtibos.a}`;
+            document.getElementById('aiNewsTitle').innerText = joriyYangilik.t;
+            document.getElementById('aiNewsDesc').innerText = joriyYangilik.d;
+
+            document.getElementById('quoteArchiveList').innerHTML = iqtiboslar.map(i => `
+                <div class="border-b border-slate-800 pb-1.5">
+                    <p class="italic text-slate-300">"${i.q}"</p>
+                    <span class="text-right block text-indigo-400 font-medium">— ${i.a}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('newsArchiveList').innerHTML = yangiliklar.map(n => `
+                <div class="border-b border-slate-800 pb-1.5">
+                    <h5 class="font-bold text-slate-200">${n.t}</h5>
+                    <p class="text-slate-400 mt-0.5">${n.d}</p>
+                </div>
+            `).join('');
+        }
+
+        // ================= ALOQA SAQLASH TIZIMI =================
+        function saveContacts() {
+            const tg = document.getElementById('contactTg').value;
+            const insta = document.getElementById('contactInsta').value;
+            const phone = document.getElementById('contactPhone').value;
+
+            const contactObj = { tg, insta, phone };
+            localStorage.setItem('ixm_contacts_new', JSON.stringify(contactObj));
+            loadContactData();
+            alert("Aloqa ma'lumotlari muvaffaqiyatli saqlandi va yangilandi!");
+        }
+
+        function loadContactData() {
+            const saved = localStorage.getItem('ixm_contacts_new');
+            if(saved) {
+                const c = JSON.parse(saved);
+                document.getElementById('contactTg').value = c.tg || "";
+                document.getElementById('contactInsta').value = c.insta || "";
+                document.getElementById('contactPhone').value = c.phone || "";
+
+                if(c.tg) {
+                    document.getElementById('viewTg').href = "https://t.me/" + c.tg.replace('@', '');
+                    document.getElementById('textTg').innerText = c.tg.startsWith('@') ? c.tg : "@" + c.tg;
+                }
+                if(c.insta) {
+                    document.getElementById('viewInsta').href = "https://instagram.com/" + c.insta;
+                    document.getElementById('textInsta').innerText = "Instagram (" + c.insta + ")";
+                }
+                if(c.phone) {
+                    document.getElementById('viewPhone').href = "tel:" + c.phone;
+                    document.getElementById('textPhone').innerText = c.phone;
+                }
+            }
+        }
+
+        // ================= PROFIL VA WIKI TIZIMI =================
+        document.getElementById('adminImageInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) { base64Image = event.target.result; };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function saveProfileData() {
+            const profileObj = {
+                name: document.getElementById('adminName').value || "Isomiddin Xurramov",
+                status: document.getElementById('adminStatus').value || "Dasturchi / Muallif",
+                bio: document.getElementById('adminBio').value || "",
+                wikiDir: document.getElementById('wikiDirection').value || "",
+                wikiPos: document.getElementById('wikiPosition').value || "",
+                wikiFull: document.getElementById('wikiFull').value || "",
+                image: base64Image || localStorage.getItem('ixm_avatar') || ""
+            };
+            localStorage.setItem('ixm_profile', JSON.stringify(profileObj));
+            if(base64Image) localStorage.setItem('ixm_avatar', base64Image);
+            loadProfileData();
+            alert("Profil yangilandi!");
+        }
+
+        function loadProfileData() {
+            const saved = localStorage.getItem('ixm_profile');
+            if(saved) {
+                const p = JSON.parse(saved);
+                document.getElementById('viewName').innerText = p.name;
+                document.getElementById('viewStatus').innerText = p.status;
+                document.getElementById('viewBio').innerText = p.bio;
+                document.getElementById('viewWikiDirection').innerText = p.wikiDir;
+                document.getElementById('viewWikiPosition').innerText = p.wikiPos;
+                document.getElementById('viewWikiFull').innerText = p.wikiFull;
+
+                document.getElementById('adminName').value = p.name;
+                document.getElementById('adminStatus').value = p.status;
+                document.getElementById('adminBio').value = p.bio;
+                document.getElementById('wikiDirection').value = p.wikiDir;
+                document.getElementById('wikiPosition').value = p.wikiPos;
+                document.getElementById('wikiFull').value = p.wikiFull;
+            }
+            const avatar = localStorage.getItem('ixm_avatar');
+            if(avatar) {
+                document.getElementById('userRenderImage').src = avatar;
+                document.getElementById('userRenderImage').classList.remove('hidden');
+                document.getElementById('userDefaultIcon').classList.add('hidden');
+            }
+        }
+
+        // ================= O'YINLAR LOGIKASI =================
+        function addProject() {
+            const title = document.getElementById('projTitle').value;
+            const desc = document.getElementById('projDesc').value;
+            const link = document.getElementById('projLink').value;
+            if(!title || !link) return alert("Nom va faylni kiriting!");
+
+            let arr = JSON.parse(localStorage.getItem('ixm_projects')) || [];
+            arr.unshift({ title, desc, link });
+            localStorage.setItem('ixm_projects', JSON.stringify(arr));
+            
+            document.getElementById('projTitle').value = '';
+            document.getElementById('projDesc').value = '';
+            document.getElementById('projLink').value = '';
+            renderProjects();
+        }
+
+        function renderProjects() {
+            const container = document.getElementById('projectsContainer');
+            let arr = JSON.parse(localStorage.getItem('ixm_projects')) || [];
+            if(arr.length === 0) {
+                container.innerHTML = `<p class="text-slate-500 text-xs">O'yinlar kiritilmagan.</p>`;
+                return;
+            }
+            container.innerHTML = arr.map((p, index) => `
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 relative flex flex-col justify-between">
+                    ${isAdminMode ? `<button onclick="deleteProj(${index})" class="absolute top-2 right-2 text-xs text-red-500 bg-red-500/10 px-2 py-0.5 rounded">O'chirish</button>` : ""}
+                    <div>
+                        <h4 class="font-bold text-white text-base">${p.title}</h4>
+                        <p class="text-slate-400 text-xs mt-2">${p.desc}</p>
+                    </div>
+                    <a href="${p.link}" download class="mt-4 text-center bg-amber-500/10 text-amber-400 py-1.5 rounded text-xs font-bold block">.APK Yuklash</a>
+                </div>
+            `).join('');
+        }
+
+        function deleteProj(i) {
+            let arr = JSON.parse(localStorage.getItem('ixm_projects'));
+            arr.splice(i, 1);
+            localStorage.setItem('ixm_projects', JSON.stringify(arr));
+            renderProjects();
+        }
+
+        // ================= ILMIY MAQOLALAR LOGIKASI =================
+        function addArticle() {
+            const title = document.getElementById('articleTitle').value;
+            const subject = document.getElementById('articleSubject').value;
+            const desc = document.getElementById('articleDesc').value;
+            const link = document.getElementById('articleLink').value;
+            if(!title || !link) return alert("Sarlavha va faylni kiriting!");
+
+            let arr = JSON.parse(localStorage.getItem('ixm_articles')) || [];
+            arr.unshift({ title, subject, desc, link, date: new Date().toLocaleDateString('uz-UZ') });
+            localStorage.setItem('ixm_articles', JSON.stringify(arr));
+
+            document.getElementById('articleTitle').value = '';
+            document.getElementById('articleSubject').value = '';
+            document.getElementById('articleDesc').value = '';
+            document.getElementById('articleLink').value = '';
+            renderArticles();
+        }
+
+        function renderArticles() {
+            const container = document.getElementById('articlesContainer');
+            let arr = JSON.parse(localStorage.getItem('ixm_articles')) || [];
+            if(arr.length === 0) {
+                container.innerHTML = `<p class="text-slate-500 text-xs">Ilmiy maqolalar yuklanmagan.</p>`;
+                return;
+            }
+            container.innerHTML = arr.map((a, index) => `
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 relative flex flex-col justify-between">
+                    ${isAdminMode ? `<button onclick="deleteArt(${index})" class="absolute top-2 right-2 text-xs text-red-500 bg-red-500/10 px-2 py-0.5 rounded">O'chirish</button>` : ""}
+                    <div>
+                        <div class="flex justify-between text-[10px] text-slate-500 mb-1">
+                            <span class="text-purple-400 font-bold">${a.subject}</span><span>${a.date}</span>
+                        </div>
+                        <h4 class="font-bold text-white text-sm">${a.title}</h4>
+                        <p class="text-slate-400 text-xs mt-1">${a.desc}</p>
+                    </div>
+                    <a href="${a.link}" download class="mt-4 text-center bg-purple-500/10 text-purple-400 py-1.5 rounded text-xs font-bold block"><i class="fa-solid fa-file-pdf mr-1"></i> Hujjatni yuklab olish</a>
+                </div>
+            `).join('');
+        }
+
+        function deleteArt(i) {
+            let arr = JSON.parse(localStorage.getItem('ixm_articles'));
+            arr.splice(i, 1);
+            localStorage.setItem('ixm_articles', JSON.stringify(arr));
+            renderArticles();
+        }
+    </script>
+</body>
+</html>
